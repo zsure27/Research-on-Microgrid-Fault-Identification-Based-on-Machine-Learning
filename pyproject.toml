@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "microgrid-fault-diagnosis"
+version = "0.1.0"
+description = "Reproducible machine-learning experiments for microgrid fault identification."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "scikit-learn",
+    "openpyxl",
+    "imbalanced-learn",
+    "xgboost",
+    "tensorflow",
+    "keras",
+    "shap",
+]
+
+[project.scripts]
+microgrid-fault-diagnosis = "microgrid_fault_diagnosis:run_pipeline"
+
+[tool.setuptools.packages.find]
+where = ["src"]

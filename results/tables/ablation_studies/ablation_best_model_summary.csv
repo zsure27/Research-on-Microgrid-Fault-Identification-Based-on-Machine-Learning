@@ -1,0 +1,9 @@
+﻿best_f1,best_model,module_id,module_name,second_best_f1,second_best_model,test_condition
+0.7041666666666667,Stacking,A0,A0 原始基础特征,0.6567460317460317,ANN,clean_test
+0.7041666666666667,PAB,A0,A0 原始基础特征,0.7041666666666667,CAB,noisy_test
+0.7540404040404041,Fixed Blending,A1,A1 时间周期编码,0.7540404040404041,PAB,clean_test
+0.7484848484848484,ANN,A1,A1 时间周期编码,0.7056818181818182,Fixed Blending,noisy_test
+0.7443181818181818,CAB,A2,A2 时间周期编码+物理增强特征,0.7011363636363636,Random Forest,clean_test
+0.7443181818181818,CAB,A2,A2 时间周期编码+物理增强特征,0.7011363636363636,Random Forest,noisy_test
+0.7030303030303031,SVM,A3,A3 时间周期编码+物理增强特征+加噪训练增强,0.7011363636363636,Random Forest,clean_test
+0.7030303030303031,SVM,A3,A3 时间周期编码+物理增强特征+加噪训练增强,0.7011363636363636,Random Forest,noisy_test

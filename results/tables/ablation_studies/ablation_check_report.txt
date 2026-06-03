@@ -1,0 +1,62 @@
+Module Ablation A/B/C Data Check Report
+random_state=42
+
+1. A组和B组训练集 Group_ID 是否完全相同:
+   True
+2. A组和B组测试集 Group_ID 是否完全相同:
+   True
+
+3-4. A组和B组 SMOTE 前后类别分布与训练样本数量:
+
+A 时间编码+不使用SMOTE:
+  train_group_ids=[3, 4, 5, 7, 10, 12, 13, 14, 16, 18, 19, 20, 21, 22]
+  test_group_ids=[0, 8, 9, 15, 17]
+  train_class_counts_before_smote=0: 14, 1: 14, 2: 14, 3: 14
+  train_class_counts_after_smote=0: 14, 1: 14, 2: 14, 3: 14
+  train_samples_before_smote=56
+  train_samples_after_smote=56
+  X_train_shape=(56, 10)
+  y_train_shape=(56,)
+  X_test_shape=(20, 10)
+  y_test_shape=(20,)
+
+B 时间编码+使用SMOTE:
+  train_group_ids=[3, 4, 5, 7, 10, 12, 13, 14, 16, 18, 19, 20, 21, 22]
+  test_group_ids=[0, 8, 9, 15, 17]
+  train_class_counts_before_smote=0: 14, 1: 14, 2: 14, 3: 14
+  train_class_counts_after_smote=0: 14, 1: 14, 2: 14, 3: 14
+  train_samples_before_smote=56
+  train_samples_after_smote=56
+  X_train_shape=(56, 10)
+  y_train_shape=(56,)
+  X_test_shape=(20, 10)
+  y_test_shape=(20,)
+
+5. A组和B组输入模型的数据是否完全相同:
+   X_train: False
+     allclose_atol_1e-6: True
+     max_abs_diff: 1.7862352574837814e-07
+     dtype_A: float64
+     dtype_B: float32
+   y_train: True
+   X_test: True
+   y_test: True
+
+A/B数据不同，具体来源如下:
+  - X_train 不同来自 dtype/浮点精度转换: A组为未启用SMOTE路径，B组经过SMOTE路径后转换为float32；没有新增样本，数值在1e-6容差内一致
+
+10. C组独立运行记录:
+C 时间编码+SMOTE+高斯噪声训练扩增:
+  base_train_group_ids=[3, 4, 5, 7, 10, 12, 13, 14, 16, 18, 19, 20, 21, 22]
+  base_test_group_ids=[0, 8, 9, 15, 17]
+  base_train_class_counts_before_smote=0: 14, 1: 14, 2: 14, 3: 14
+  base_train_class_counts_after_smote=0: 14, 1: 14, 2: 14, 3: 14
+  base_train_samples_after_smote=56
+  noisy_train_samples=1680
+  noisy_train_class_counts=0: 420, 1: 420, 2: 420, 3: 420
+  X_train_noisy_shape=(1680, 10)
+  y_train_noisy_shape=(1680,)
+  X_test_shape=(20, 10)
+  y_test_shape=(20,)
+
+说明: A/B/C 均在 run_module_ablation_experiment 内独立 prepare_splits；C组仅使用自身切分结果做高斯噪声训练扩增。
